@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Wer wird Millionär Quiz</title>
+<style>
+body {
+    font-family: Arial;
+    background: radial-gradient(circle, #001f4d, #000);
+    color: white;
+    text-align: center;
+    padding: 50px;
+}
+
+.quiz-container {
+    background: #111;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 700px;
+    margin: auto;
+    box-shadow: 0 0 20px gold;
+}
+
+button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin: 12px 0;
+    font-size: 18px;
+    border-radius: 30px;
+    border: 2px solid gold;
+    background: #002b80;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: gold;
+    color: black;
+}
+
+.correct { background-color: green !important; }
+.wrong { background-color: red !important; }
+
+.next-btn {
+    background: purple;
+    border: none;
+}
+</style>
+</head>
+<body>
+
+<h1>💰 Wer wird Millionär 💰</h1>
+
+<div class="quiz-container">
+    <h2 id="question">Frage lädt...</h2>
+    <div id="answers"></div>
+    <button class="next-btn" onclick="nextQuestion()">Nächste Frage</button>
+</div>
+
+<script>
+const quiz = [
+    {
+        question: "Welche Farbe hat der Himmel?",
+        answers: ["Grün", "Blau", "Rot", "Gelb"],
+        correct: 1
+    },
+    {
+        question: "Wie viele Beine hat eine Spinne?",
+        answers: ["6", "8", "10", "4"],
+        correct: 1
+    }
+];
+
+let currentQuestion = 0;
+
+function loadQuestion() {
+    const questionData = quiz[currentQuestion];
+    document.getElementById("question").innerText = questionData.question;
+    const answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    questionData.answers.forEach((answer, index) => {
+        const button = document.createElement("button");
+        button.innerText = answer;
+        button.onclick = () => checkAnswer(index);
+        answersDiv.appendChild(button);
+    });
+}
+
+function checkAnswer(index) {
+    const buttons = document.querySelectorAll("#answers button");
+    if(index === quiz[currentQuestion].correct){
+        buttons[index].classList.add("correct");
+    } else {
+        buttons[index].classList.add("wrong");
+        buttons[quiz[currentQuestion].correct].classList.add("correct");
+    }
+}
+
+function nextQuestion() {
+    currentQuestion++;
+    if(currentQuestion >= quiz.length){
+        alert("Quiz beendet!");
+        currentQuestion = 0;
+    }
+    loadQuestion();
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
